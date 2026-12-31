@@ -209,14 +209,14 @@ const Navbar = () => {
               src={logo}
               alt="Abdul Wasay"
               style={{
-                width: 34, height: 34, objectFit: "contain",
+                width: 40, height: 44, objectFit: "contain",
                 borderRadius: 9,
                 background: isDark ? "rgba(129,140,248,0.08)" : "rgba(99,102,241,0.06)",
                 padding: 3,
               }}
             />
             <span style={{
-              fontWeight: 800, fontSize: 15, letterSpacing: "-0.02em",
+              fontWeight: 800, fontSize: 19, letterSpacing: "-0.02em",
               color: t.text, fontFamily: "Inter, system-ui, sans-serif",
               lineHeight: 1,
             }}>
@@ -303,7 +303,7 @@ const Navbar = () => {
 
             {/* CV */}
             <a
-              href="/Abdul-Wasay-CV.pdf"
+              href="/Abdul_Wasay_Resume.pdf"
               download
               style={{
                 display: "inline-flex", alignItems: "center", gap: 6,

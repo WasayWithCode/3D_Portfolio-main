@@ -7,10 +7,13 @@ import ScrollToTop from "./components/ScrollToTop";
 import { useTheme } from "./context/ThemeContext";
 
 /* ── Lazy sections (loaded when scrolled to / after Hero paint) ── */
-const AboutSection   = lazy(() => import("./sections/AboutSection"));
-const SkillsSection  = lazy(() => import("./sections/SkillsSection"));
-const ProjectsSection = lazy(() => import("./sections/ProjectsSection"));
-const ContactSection  = lazy(() => import("./sections/ContactSection"));
+const AboutSection        = lazy(() => import("./sections/AboutSection"));
+const SkillsSection       = lazy(() => import("./sections/SkillsSection"));
+const CloudDevOpsSection  = lazy(() => import("./sections/CloudDevOpsSection"));
+const CurrentlyLearningSection = lazy(() => import("./sections/CurrentlyLearningSection"));
+const ServicesSection     = lazy(() => import("./sections/ServicesSection"));
+const ProjectsSection     = lazy(() => import("./sections/ProjectsSection"));
+const ContactSection      = lazy(() => import("./sections/ContactSection"));
 
 /* ── Lazy standalone pages ── */
 const ProjectsPage  = lazy(() => import("./pages/ProjectsPage"));
@@ -71,7 +74,7 @@ const Footer = () => {
         <span>
           © {new Date().getFullYear()}{" "}
           <span style={{ color: t.footerSpan, fontWeight: 500 }}>Abdul Wasay</span>
-          {" "}— Front-End Web Developer · Karachi
+          {" "}— Freelance Full Stack Web Developer · Karachi, Pakistan
         </span>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           {[
@@ -157,6 +160,33 @@ const HomePage = () => {
         <section id="skills">
           <Suspense fallback={<SectionFallback />}>
             <SkillsSection />
+          </Suspense>
+        </section>
+
+        <Sep />
+
+        {/* Cloud & DevOps */}
+        <section id="cloud-devops">
+          <Suspense fallback={<SectionFallback />}>
+            <CloudDevOpsSection />
+          </Suspense>
+        </section>
+
+        <Sep />
+
+        {/* Currently Learning */}
+        <section id="currently-learning">
+          <Suspense fallback={<SectionFallback />}>
+            <CurrentlyLearningSection />
+          </Suspense>
+        </section>
+
+        <Sep />
+
+        {/* Services */}
+        <section id="services">
+          <Suspense fallback={<SectionFallback />}>
+            <ServicesSection />
           </Suspense>
         </section>
 

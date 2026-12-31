@@ -1,11 +1,11 @@
 /**
- * Hero — rebuilt from scratch.
+ * Hero — premium full-stack developer hero section.
  *
  * Architecture:
  *   <HeroSection>              ← full-viewport, dark bg, overflow hidden
  *     <HeroBg />               ← layered ambient glows + diagonal rule
  *     <HeroGrid>               ← CSS grid 42/58, height 100svh
- *       <HeroLeft />           ← badge → name → role → desc → CTAs → GH
+ *       <HeroLeft />           ← badge → name → role → desc → CTAs → GH/LI
  *       <HeroRight>            ← canvas column + floating tech card
  *         <GlowDisc />
  *         <ComputersCanvas />
@@ -14,30 +14,12 @@
  *     </HeroGrid>
  *     <ScrollLine />           ← pulsing vertical line at the bottom
  *   </HeroSection>
- *
- * 3-D sizing strategy (fixes the "model looks small" problem):
- *   The canvas column is given a fixed, roughly-square size
- *   (width ≈ 58% of the viewport, height capped to that width).
- *   AutoCamera then sees a near-1:1 aspect ratio, so hHalf ≈ vHalf
- *   and the model fills the frame properly on both axes.
- *   PADDING = 1.05 keeps 5% breathing room.
  */
 
-import { motion }           from "framer-motion";
+import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
-import { ComputersCanvas }  from "./canvas";
-
-/* ── Data from CV only ─────────────────────────────────────── */
-const DATA = {
-  first:    "Abdul",
-  last:     "Wasay",
-  role:     "Front-End Web Developer",
-  desc:     "Building fast, accessible and visually polished web experiences with React.js and modern CSS.",
-  location: "Karachi, Pakistan",
-  github:   "https://github.com/WasayWithCode",
-  cv:       "/Abdul-Wasay-CV.pdf",
-  projects: "/projects",
-};
+import { ComputersCanvas } from "./canvas";
+import { profile } from "../data/profile";
 
 /* ── Animation presets ─────────────────────────────────────── */
 const EASE = [0.22, 1, 0.36, 1];
@@ -49,6 +31,8 @@ const SLIDE = {
   hidden: { opacity: 0, y: 16 },
   show:   { opacity: 1, y: 0, transition: { duration: 0.46, ease: EASE } },
 };
+
+const { hero } = profile;
 
 /* ── Minimal inline SVG icons ──────────────────────────────── */
 const Ico = ({ d, w = 13, fill, stroke = "currentColor", sw = 2.2, lc = "round", lj = "round" }) => (
@@ -104,14 +88,11 @@ const ArrowIco = () => (
   </svg>
 );
 
-/* ══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════
    HeroBg — all decorative background layers
-   Uses data-theme-aware opacity via CSS property so the glows
-   are visible in dark mode but very subtle in light mode.
-══════════════════════════════════════════════════════════════ */
+═══════════════════════════════════════════════════════════════ */
 const HeroBg = () => (
   <>
-    {/* Diagonal hairline texture — uses CSS variable opacity */}
     <div aria-hidden style={{
       position: "absolute", inset: 0, zIndex: 0, pointerEvents: "none",
       backgroundImage:
@@ -120,7 +101,6 @@ const HeroBg = () => (
         "transparent 1px,transparent 52px)",
     }} />
 
-    {/* Main model glow — right side */}
     <div aria-hidden style={{
       position: "absolute", zIndex: 0, pointerEvents: "none",
       top: "50%", right: "3%",
@@ -134,7 +114,6 @@ const HeroBg = () => (
       filter: "blur(52px)",
     }} />
 
-    {/* Secondary accent — top-right */}
     <div aria-hidden style={{
       position: "absolute", zIndex: 0, pointerEvents: "none",
       top: "-15%", right: "-8%",
@@ -145,7 +124,6 @@ const HeroBg = () => (
       filter: "blur(36px)",
     }} />
 
-    {/* Left ambient */}
     <div aria-hidden style={{
       position: "absolute", zIndex: 0, pointerEvents: "none",
       top: "20%", left: "-5%",
@@ -156,7 +134,6 @@ const HeroBg = () => (
       filter: "blur(40px)",
     }} />
 
-    {/* Bottom page-blend */}
     <div aria-hidden style={{
       position: "absolute", zIndex: 4, pointerEvents: "none",
       bottom: 0, left: 0, right: 0, height: 110,
@@ -167,7 +144,7 @@ const HeroBg = () => (
 
 /* ══════════════════════════════════════════════════════════════
    HeroLeft — text content block
-══════════════════════════════════════════════════════════════ */
+═══════════════════════════════════════════════════════════════ */
 const HeroLeft = ({ compact }) => {
   const nameSz = compact
     ? "clamp(34px, 7.5vw, 48px)"
@@ -188,10 +165,9 @@ const HeroLeft = ({ compact }) => {
           background: "rgba(99,102,241,0.09)",
           border: "1px solid rgba(99,102,241,0.22)",
         }}>
-          {/* Ping dot */}
           <span style={{ position: "relative", display: "flex", width: 7, height: 7, flexShrink: 0 }}>
             <motion.span
-              animate={{ scale: [1,2.2,1], opacity: [0.55,0,0.55] }}
+              animate={{ scale: [1, 2.2, 1], opacity: [0.55, 0, 0.55] }}
               transition={{ duration: 2.2, repeat: Infinity, ease: "easeOut" }}
               style={{
                 position: "absolute", inset: 0,
@@ -204,7 +180,7 @@ const HeroLeft = ({ compact }) => {
             fontSize: 10, fontWeight: 700, color: "#6366F1",
             letterSpacing: "0.09em", textTransform: "uppercase",
           }}>
-            Available for opportunities
+            {hero.status}
           </span>
         </span>
       </motion.div>
@@ -216,16 +192,15 @@ const HeroLeft = ({ compact }) => {
           textTransform: "uppercase", color: "var(--text-faint)",
           margin: "0 0 7px",
         }}>
-          Hello, I'm
+          {hero.eyebrow}
         </p>
 
-        {/* Display name */}
         <h1 style={{
           fontSize: nameSz,
           fontWeight: 900, lineHeight: 0.93,
           letterSpacing: "-0.04em", margin: 0,
         }}>
-          <span style={{ color: "var(--text)", display: "block" }}>{DATA.first}</span>
+          <span style={{ color: "var(--text)", display: "block" }}>{hero.name.split(" ")[0]}</span>
           <span style={{
             display: "block",
             background: "linear-gradient(118deg,#818cf8 0%,#a78bfa 46%,#c084fc 100%)",
@@ -233,7 +208,7 @@ const HeroLeft = ({ compact }) => {
             WebkitTextFillColor: "transparent",
             backgroundClip: "text",
           }}>
-            {DATA.last}
+            {hero.name.split(" ").slice(1).join(" ")}
           </span>
         </h1>
       </motion.div>
@@ -245,9 +220,8 @@ const HeroLeft = ({ compact }) => {
           fontWeight: 500, color: "var(--text-sub)",
           letterSpacing: "-0.01em", margin: "0 0 9px",
         }}>
-          {DATA.role}
+          {hero.role}
         </p>
-        {/* Accent underline */}
         <div style={{
           width: 28, height: 1.5, borderRadius: 2,
           background: "linear-gradient(to right,#818cf8,transparent)",
@@ -261,7 +235,7 @@ const HeroLeft = ({ compact }) => {
         maxWidth: compact ? "none" : 330,
         margin: compact ? "0 0 22px" : "0 0 28px",
       }}>
-        {DATA.desc}
+        {hero.desc}
       </motion.p>
 
       {/* ── 5. CTAs ── */}
@@ -269,18 +243,56 @@ const HeroLeft = ({ compact }) => {
         display: "flex", flexWrap: "wrap", gap: 9,
         marginBottom: compact ? 14 : 18,
       }}>
-        <Btn href={DATA.projects} variant="fill">
+        <a
+          href={hero.projects}
+          style={{
+            display: "inline-flex", alignItems: "center", gap: 7,
+            height: 44, padding: "0 22px",
+            background: "linear-gradient(135deg, #6366F1 0%, #7C3AED 100%)",
+            color: "#fff",
+            fontWeight: 600, fontSize: 13.5, letterSpacing: "-0.01em",
+            borderRadius: 12, border: "none", cursor: "pointer",
+            textDecoration: "none", whiteSpace: "nowrap",
+            boxShadow: "0 4px 20px rgba(99,102,241,0.45)",
+            transition: "opacity 0.18s, transform 0.18s",
+          }}
+          onMouseEnter={e => { e.currentTarget.style.opacity = "0.9"; e.currentTarget.style.transform = "translateY(-2px)"; }}
+          onMouseLeave={e => { e.currentTarget.style.opacity = "1"; e.currentTarget.style.transform = "translateY(0)"; }}
+        >
           <FolderIco /> View Projects
-        </Btn>
-        <Btn href={DATA.cv} download variant="outline">
-          <DownIco /> Download CV
-        </Btn>
+        </a>
+        <a
+          href={hero.contact}
+          style={{
+            display: "inline-flex", alignItems: "center", gap: 7,
+            height: 44, padding: "0 22px",
+            background: "var(--bg-card2)",
+            color: "var(--text)",
+            fontWeight: 600, fontSize: 14, letterSpacing: "-0.01em",
+            borderRadius: 12, cursor: "pointer",
+            border: "1px solid var(--border-hover)",
+            textDecoration: "none", whiteSpace: "nowrap",
+            transition: "background 0.2s, border-color 0.2s, transform 0.18s",
+          }}
+          onMouseEnter={e => {
+            e.currentTarget.style.background = "rgba(99, 102, 241, 0.08)";
+            e.currentTarget.style.borderColor = "var(--border-acc)";
+            e.currentTarget.style.transform = "translateY(-2px)";
+          }}
+          onMouseLeave={e => {
+            e.currentTarget.style.background = "var(--bg-card2)";
+            e.currentTarget.style.borderColor = "var(--border-hover)";
+            e.currentTarget.style.transform = "translateY(0)";
+          }}
+        >
+          Contact Me
+        </a>
       </motion.div>
 
-      {/* ── 6. Social links (GitHub + LinkedIn) ── */}
+      {/* ── 6. Social links ── */}
       <motion.div variants={SLIDE} style={{ display: "flex", gap: 10, alignItems: "center" }}>
         <a
-          href={DATA.github}
+          href={hero.github}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub profile"
@@ -290,7 +302,7 @@ const HeroLeft = ({ compact }) => {
         </a>
         <span style={{ width: 1, height: 14, background: "var(--border-hover)", flexShrink: 0 }} />
         <a
-          href="https://www.linkedin.com/in/abdulwasay-frontend/"
+          href={hero.linkedin}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="LinkedIn profile"
@@ -303,76 +315,51 @@ const HeroLeft = ({ compact }) => {
   );
 };
 
-/* ── Button helper ─────────────────────────────────────────── */
-const Btn = ({ href, download, variant, children }) => {
-  const base = {
-    display: "inline-flex", alignItems: "center", gap: 7,
-    height: 44, padding: "0 22px", borderRadius: 11,
-    fontWeight: 600, fontSize: 13.5, letterSpacing: "-0.01em",
-    textDecoration: "none", whiteSpace: "nowrap",
-    transition: "opacity .16s, transform .16s",
-  };
-  const fill = {
-    background: "linear-gradient(135deg,#6366f1,#7c3aed)",
-    color: "#fff",
-    boxShadow: "0 2px 20px rgba(99,102,241,0.46),inset 0 1px 0 rgba(255,255,255,0.12)",
-  };
-  /* Outline uses CSS variables so it works in both themes */
-  const outline = {
-    background: "var(--bg-card2)",
-    border: "1px solid var(--border-hover)",
-    color: "var(--text)",
-  };
-
-  return (
-    <a
-      href={href}
-      download={download}
-      style={{ ...base, ...(variant === "fill" ? fill : outline) }}
-      onMouseEnter={e => {
-        e.currentTarget.style.opacity = ".86";
-        e.currentTarget.style.transform = "translateY(-2px)";
-      }}
-      onMouseLeave={e => {
-        e.currentTarget.style.opacity = "1";
-        e.currentTarget.style.transform = "translateY(0)";
-      }}
-    >
-      {children}
-    </a>
-  );
-};
+/* ── Button helper (kept for CV download link) ─────────────── */
+const Btn = ({ href, download, children }) => (
+  <a
+    href={href}
+    download={download}
+    style={{
+      display: "inline-flex", alignItems: "center", gap: 7,
+      height: 44, padding: "0 22px", borderRadius: 11,
+      fontWeight: 600, fontSize: 13.5, letterSpacing: "-0.01em",
+      textDecoration: "none", whiteSpace: "nowrap",
+      background: "var(--bg-card2)",
+      border: "1px solid var(--border-hover)",
+      color: "var(--text)",
+      transition: "opacity .16s, transform .16s",
+    }}
+    onMouseEnter={e => {
+      e.currentTarget.style.opacity = ".86";
+      e.currentTarget.style.transform = "translateY(-2px)";
+    }}
+    onMouseLeave={e => {
+      e.currentTarget.style.opacity = "1";
+      e.currentTarget.style.transform = "translateY(0)";
+    }}
+  >
+    {children}
+  </a>
+);
 
 /* ══════════════════════════════════════════════════════════════
    HeroRight — 3D canvas + floating tech card
-
-   Key sizing decision:
-   The canvas div is given width:"100%" inside the 58% grid cell,
-   and height derived from the cell width using aspect-ratio "4/5".
-   This gives a portrait-ish canvas (taller than wide), so the
-   vertical FOV becomes the tighter axis and the model fills ~95%
-   of the frame uniformly.  alignSelf:"center" vertically centres
-   the square block inside the stretched grid cell.
-══════════════════════════════════════════════════════════════ */
+═══════════════════════════════════════════════════════════════ */
 const HeroRight = ({ bp }) => {
   const isTablet = bp === "tablet";
   const isMobile = bp === "mobile";
 
-  /* Canvas container size */
   const canvasStyle = isMobile
     ? { width: "100%", height: "clamp(260px,78vw,340px)", marginTop: 24 }
     : isTablet
     ? { width: "100%", height: "clamp(340px,56vw,480px)", marginTop: 32 }
     : {
-        /* Desktop: fill the grid cell width, height = width × 0.9 */
         width: "100%",
-        /* paddingBottom hack gives aspect-based height */
         aspectRatio: "10 / 9",
-        /* Never taller than the available grid row */
         maxHeight: "calc(100svh - 68px - 48px)",
         position: "relative",
         alignSelf: "center",
-        /* Bleed 24px past right grid edge → immersive feel */
         marginRight: -24,
       };
 
@@ -382,7 +369,6 @@ const HeroRight = ({ bp }) => {
       transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
       style={{ position: "relative", ...canvasStyle }}
     >
-      {/* Glow disc — centred behind the model */}
       <div aria-hidden style={{
         position: "absolute",
         top: "10%", left: "8%", right: "8%", bottom: "10%",
@@ -394,12 +380,10 @@ const HeroRight = ({ bp }) => {
         zIndex: 0, pointerEvents: "none",
       }} />
 
-      {/* Canvas */}
       <div style={{ position: "absolute", inset: 0, zIndex: 1 }}>
         <ComputersCanvas />
       </div>
 
-      {/* Floating tech card — only on desktop + tablet */}
       {!isMobile && (
         <motion.div
           initial={{ opacity: 0, y: 14, scale: 0.96 }}
@@ -408,7 +392,7 @@ const HeroRight = ({ bp }) => {
           style={{
             position: "absolute",
             bottom: isTablet ? "8%" : "13%",
-            left:   isTablet ? "6%"  : "4%",
+            left: isTablet ? "6%" : "4%",
             zIndex: 22,
             background: "var(--bg-nav)",
             backdropFilter: "blur(18px)",
@@ -420,28 +404,24 @@ const HeroRight = ({ bp }) => {
             minWidth: 190,
           }}
         >
-          {/* Header row */}
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
-            {/* Pulsing dot */}
             <span style={{ position: "relative", display: "flex", width: 6, height: 6, flexShrink: 0 }}>
               <motion.span
-                animate={{ scale: [1,1.9,1], opacity: [0.65,0,0.65] }}
+                animate={{ scale: [1, 1.9, 1], opacity: [0.65, 0, 0.65] }}
                 transition={{ duration: 1.9, repeat: Infinity, ease: "easeOut" }}
                 style={{ position: "absolute", inset: 0, borderRadius: "50%", background: "#818cf8" }}
               />
               <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#818cf8", display: "block" }} />
             </span>
             <span style={{ fontSize: 12, fontWeight: 700, color: "var(--accent-light)", letterSpacing: "0.01em" }}>
-              Frontend Developer
+              Full Stack Developer
             </span>
           </div>
 
-          {/* Stack row */}
           <p style={{ fontSize: 10.5, color: "var(--text-muted)", letterSpacing: "0.03em", margin: "0 0 9px" }}>
-            React.js &nbsp;·&nbsp; JavaScript &nbsp;·&nbsp; Tailwind
+            React.js &nbsp;·&nbsp; Node.js &nbsp;·&nbsp; Docker &nbsp;·&nbsp; AWS
           </p>
 
-          {/* Location row */}
           <div style={{
             display: "flex", alignItems: "center", gap: 5,
             paddingTop: 8, borderTop: "1px solid var(--sep)",
@@ -452,7 +432,7 @@ const HeroRight = ({ bp }) => {
               <circle cx="12" cy="10" r="3"/>
             </svg>
             <span style={{ fontSize: 10, color: "var(--text-muted)", letterSpacing: "0.04em" }}>
-              {DATA.location}
+              {hero.location}
             </span>
           </div>
         </motion.div>
@@ -462,8 +442,8 @@ const HeroRight = ({ bp }) => {
 };
 
 /* ══════════════════════════════════════════════════════════════
-   ScrollLine — minimal scroll indicator at the bottom
-══════════════════════════════════════════════════════════════ */
+   ScrollLine
+═══════════════════════════════════════════════════════════════ */
 const ScrollLine = () => (
   <div style={{
     position: "absolute", bottom: 22, left: "50%",
@@ -506,13 +486,13 @@ const ScrollLine = () => (
 
 /* ══════════════════════════════════════════════════════════════
    Hero — root
-══════════════════════════════════════════════════════════════ */
+═══════════════════════════════════════════════════════════════ */
 const Hero = () => {
   const [bp, setBp] = useState(() => {
     if (typeof window === "undefined") return "desktop";
     return window.innerWidth >= 1024 ? "desktop"
          : window.innerWidth >= 640  ? "tablet"
-                                     : "mobile";
+         : "mobile";
   });
 
   useEffect(() => {
@@ -536,14 +516,13 @@ const Hero = () => {
     >
       <HeroBg />
 
-      {/* ══ DESKTOP ══════════════════════════════════════════ */}
+      {/* DESKTOP */}
       {bp === "desktop" && (
         <div style={{
           position: "relative", zIndex: 10,
           maxWidth: 1440, margin: "0 auto",
           height: "100svh",
           display: "grid",
-          /* Left 42%, Right 58% */
           gridTemplateColumns: "42% 58%",
           alignItems: "center",
           paddingTop: 96,
@@ -558,7 +537,7 @@ const Hero = () => {
         </div>
       )}
 
-      {/* ══ TABLET ═══════════════════════════════════════════ */}
+      {/* TABLET */}
       {bp === "tablet" && (
         <div style={{
           position: "relative", zIndex: 10,
@@ -574,7 +553,7 @@ const Hero = () => {
         </div>
       )}
 
-      {/* ══ MOBILE ═══════════════════════════════════════════ */}
+      {/* MOBILE */}
       {bp === "mobile" && (
         <div style={{
           position: "relative", zIndex: 10,

@@ -217,7 +217,7 @@ const SkillsPage = () => (
     </main>
 
     <footer className="page-footer">
-      © {new Date().getFullYear()} <span>Abdul Wasay</span> — Front-End Web Developer
+      © {new Date().getFullYear()} <span>Abdul Wasay</span> — Freelance Full Stack Web Developer
     </footer>
   </div>
 );

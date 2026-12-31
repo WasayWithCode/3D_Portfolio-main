@@ -73,11 +73,11 @@ const AboutPage = () => (
             <span className="section-label">Introduction</span>
             <h2 style={{ fontFamily: "'Inter',system-ui", fontSize: 20, fontWeight: 700,
                          color: "#f0f0ec", letterSpacing: "-0.02em", margin: "0 0 14px" }}>
-              Front-End Web Developer
+              Freelance Full Stack Web Developer
             </h2>
             <p style={{ fontFamily: "system-ui,sans-serif", fontSize: 14, lineHeight: 1.78,
                          color: "#8a8a9a", margin: 0 }}>
-              Passionate frontend developer with skills in{" "}
+              Passionate full stack developer with skills in{" "}
               <span style={{ color: "#c8caf5", fontWeight: 500 }}>HTML5, CSS3, JavaScript (ES6+)</span>,{" "}
               <span style={{ color: "#c8caf5", fontWeight: 500 }}>React.js</span>, and{" "}
               <span style={{ color: "#c8caf5", fontWeight: 500 }}>Tailwind CSS</span>.
@@ -98,7 +98,7 @@ const AboutPage = () => (
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               {[
                 { k: "Name",     v: "Abdul Wasay"                        },
-                { k: "Role",     v: "Front-End Web Developer"            },
+                { k: "Role",     v: "Freelance Full Stack Web Developer" },
                 { k: "Location", v: "Karachi, Pakistan"                  },
                 { k: "Email",    v: "abdulwasay434329@gmail.com",
                                  href: "mailto:abdulwasay434329@gmail.com" },
@@ -239,7 +239,7 @@ const AboutPage = () => (
     </main>
 
     <footer className="page-footer">
-      © {new Date().getFullYear()} <span>Abdul Wasay</span> — Front-End Web Developer
+      © {new Date().getFullYear()} <span>Abdul Wasay</span> — Freelance Full Stack Web Developer
     </footer>
   </div>
 );
