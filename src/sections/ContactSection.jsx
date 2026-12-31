@@ -1,10 +1,11 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { profile } from "../data/profile";
 
 const E = [0.22, 1, 0.36, 1];
 
 const ContactSection = () => (
-  <section style={{ padding: "80px 0" }}>
+  <section id="contact" style={{ padding: "80px 0" }}>
     <div style={{ maxWidth: 1120, margin: "0 auto", padding: "0 clamp(20px,5vw,72px)" }}>
       <motion.div
         initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
@@ -22,21 +23,21 @@ const ContactSection = () => (
           <h2 style={{ fontFamily: "'Inter',system-ui", fontSize: "clamp(22px,3vw,36px)",
                        fontWeight: 800, letterSpacing: "-0.03em", color: "var(--text)",
                        margin: "0 0 10px" }}>
-            Let's Work Together
+            Let's Build Something Great
           </h2>
           <p style={{ fontFamily: "system-ui,sans-serif", fontSize: 14, lineHeight: 1.7,
                        color: "var(--text-sub)", maxWidth: 420, margin: 0 }}>
-            Open to frontend roles, freelance projects and collaboration.
-            Send me a message — I'll respond promptly.
+            Open to freelance projects. I build full stack web applications and handle
+            deployment from code to cloud. Send me a message — I'll respond promptly.
           </p>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
           <Link to="/contact" className="btn-primary" style={{ textDecoration: "none" }}>
             Contact Me
           </Link>
-          <a href="mailto:abdulwasay434329@gmail.com" className="btn-outline"
+          <a href={`mailto:${profile.email}`} className="btn-outline"
              style={{ textDecoration: "none" }}>
-            abdulwasay434329@gmail.com
+            {profile.email}
           </a>
         </div>
       </motion.div>

@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useNavigate, Link } from "react-router-dom";
-import { projects } from "../constants";
+import { projects } from "../data/projects";
 import ProjectPreview from "../components/ProjectPreview";
 
 const E = [0.22, 1, 0.36, 1];
@@ -19,14 +19,8 @@ const IcoExternal = () => (
     <line x1="10" y1="14" x2="21" y2="3"/>
   </svg>
 );
-const IcoCheck = () => (
-  <svg width="10" height="10" viewBox="0 0 24 24" fill="none"
-       stroke="var(--accent)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-    <polyline points="20 6 9 17 4 12"/>
-  </svg>
-);
 
-/* Teaser card — same fields as the full card, slightly more compact */
+/* Teaser card — compact card used on the home page */
 const TeaserCard = ({ p, index }) => {
   const navigate = useNavigate();
   const stop = (e) => e.stopPropagation();
@@ -94,31 +88,6 @@ const TeaserCard = ({ p, index }) => {
             ))}
           </div>
 
-          {/* Features — first 3 only to keep cards compact */}
-          <div style={{
-            display: "flex", flexDirection: "column", gap: 6,
-            padding: "12px 0", marginBottom: 12,
-            borderTop: "1px solid rgba(255,255,255,0.05)",
-            flex: 1,
-          }}>
-            {p.features.slice(0, 3).map((f, i) => (
-              <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 7 }}>
-                <span style={{
-                  flexShrink: 0, marginTop: 2,
-                  width: 16, height: 16, borderRadius: 4,
-                  background: "rgba(129,140,248,0.09)",
-                  display: "flex", alignItems: "center", justifyContent: "center",
-                }}>
-                  <IcoCheck />
-                </span>
-                <span style={{ fontFamily: "system-ui,sans-serif", fontSize: 12,
-                                lineHeight: 1.5, color: "var(--text-muted)" }}>
-                  {f}
-                </span>
-              </div>
-            ))}
-          </div>
-
           {/* Buttons */}
           <div onClick={stop} style={{ display: "flex", gap: 7,
                                        paddingTop: 12, borderTop: "1px solid rgba(255,255,255,0.06)" }}>
@@ -164,9 +133,9 @@ const TeaserCard = ({ p, index }) => {
   );
 };
 
-/* ── Section ─────────────────────────────────────────────── */
+/* ── Section ── */
 const ProjectsSection = () => (
-  <section style={{ padding: "80px 0" }}>
+  <section id="projects-preview" style={{ padding: "80px 0" }}>
     <div style={{ maxWidth: 1120, margin: "0 auto", padding: "0 clamp(20px,5vw,72px)" }}>
 
       {/* Header */}
@@ -177,7 +146,7 @@ const ProjectsSection = () => (
                  alignItems: "flex-end", flexWrap: "wrap", gap: 16, marginBottom: 36 }}
       >
         <div>
-          <span className="section-label">Selected work</span>
+          <span className="section-label">Featured work</span>
           <h2 style={{ fontFamily: "'Inter',system-ui", fontSize: "clamp(28px,4vw,48px)",
                        fontWeight: 800, letterSpacing: "-0.03em", color: "var(--text)", margin: 0 }}>
             Projects
