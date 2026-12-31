@@ -13,7 +13,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/abdulwasay-frontend/",
   portfolio: "https://3-d-portfolio-main-theta.vercel.app/",
   email: "abdulwasay434329@gmail.com",
-  resume: "/Abdul_Wasay_Resume.pdf",
+  resume: "/Abdul_wasay_Resume.pdf",
 
   hero: {
     eyebrow: "Hello, I'm",

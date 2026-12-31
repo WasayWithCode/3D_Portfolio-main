@@ -303,7 +303,7 @@ const Navbar = () => {
 
             {/* CV */}
             <a
-              href="/Abdul_Wasay_Resume.pdf"
+              href="/Abdul_wasay_Resume.pdf"
               download
               style={{
                 display: "inline-flex", alignItems: "center", gap: 6,
@@ -541,7 +541,7 @@ const Navbar = () => {
             {/* CV */}
             <div style={{ padding: "4px 6px 8px" }}>
               <a
-                href="/Abdul-Wasay-CV.pdf"
+                href="/Abdul_wasay_Resume.pdf"
                 download
                 onClick={() => setOpen(false)}
                 style={{

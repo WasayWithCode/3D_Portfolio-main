@@ -242,7 +242,7 @@ Responsive improvements include:
 │
 ├── public/
 │   ├── assets/
-│   └── Abdul-Wasay-CV.pdf
+│   └── Abdul_wasay_Resume.pdf
 │
 ├── src/
 │   ├── components/

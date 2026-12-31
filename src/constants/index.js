@@ -14,6 +14,7 @@ import {
   threejs,
   docker,
   shopify,
+  github,
 } from "../assets";
 
 import { projects } from "../data/projects";
