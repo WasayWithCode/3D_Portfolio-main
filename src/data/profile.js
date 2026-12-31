@@ -11,7 +11,7 @@ export const profile = {
   availability: "Open to Freelance Projects",
   github: "https://github.com/WasayWithCode",
   linkedin: "https://www.linkedin.com/in/abdulwasay-frontend/",
-  portfolio: "https://3-d-portfolio-main-theta.vercel.app/",
+  portfolio: "https://github.com/WasayWithCode/3D_Portfolio-main",
   email: "abdulwasay434329@gmail.com",
   resume: "/Abdul_Wasay_Resume.pdf",
 

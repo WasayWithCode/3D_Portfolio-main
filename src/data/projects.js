@@ -73,9 +73,9 @@ export const projects = [
       { name: "r3f", color: "cyan-text-gradient" },
       { name: "framer-motion", color: "pink-text-gradient" },
     ],
-    live_demo_link: "https://3-d-portfolio-main-theta.vercel.app/",
+    live_demo_link: "https://github.com/WasayWithCode/3D_Portfolio-main",
     source_code_link: "https://github.com/WasayWithCode/3D_Portfolio-main",
-    screenshot: "/herobg.png",
+    screenshot: "/logo.png",
   },
   {
     slug: "sanjalika-water-park",
@@ -185,7 +185,7 @@ export const projects = [
     ],
     live_demo_link: "https://movixflix-two.vercel.app/",
     source_code_link: "https://github.com/WasayWithCode/Movixflix",
-    screenshot: "/herobg.png",
+    screenshot: "/logo.png",
   },
 ];
 

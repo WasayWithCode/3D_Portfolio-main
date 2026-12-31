@@ -17,9 +17,10 @@
  */
 
 import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
-import { ComputersCanvas } from "./canvas";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { profile } from "../data/profile";
+
+const ComputersCanvas = lazy(() => import("./canvas/Computers"));
 
 /* ── Animation presets ─────────────────────────────────────── */
 const EASE = [0.22, 1, 0.36, 1];
@@ -381,7 +382,16 @@ const HeroRight = ({ bp }) => {
       }} />
 
       <div style={{ position: "absolute", inset: 0, zIndex: 1 }}>
-        <ComputersCanvas />
+        <Suspense fallback={
+          <div style={{
+            width: "100%", height: "100%",
+            display: "flex", alignItems: "center", justifyContent: "center",
+          }}>
+            <div className="canvas-loader" />
+          </div>
+        }>
+          <ComputersCanvas />
+        </Suspense>
       </div>
 
       {!isMobile && (
